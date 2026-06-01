@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Delivery Pro Premium</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#0f172a,#1e293b);
+color:white;
+min-height:100vh;
+padding:20px;
+}
+
+.container{
+max-width:1300px;
+margin:auto;
+display:grid;
+grid-template-columns:2fr 1fr;
+gap:20px;
+}
+
+.card{
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(12px);
+border-radius:20px;
+padding:20px;
+box-shadow:0 8px 25px rgba(0,0,0,.3);
+}
+
+.header{
+margin-bottom:20px;
+text-align:center;
+}
+
+.header h1{
+color:#f59e0b;
+font-size:40px;
+}
+
+.wallet{
+background:linear-gradient(135deg,#10b981,#059669);
+padding:20px;
+border-radius:20px;
+margin-bottom:15px;
+}
+
+.wallet h2{
+font-size:18px;
+}
+
+.wallet p{
+font-size:32px;
+font-weight:bold;
+}
+
+.bankcard{
+background:linear-gradient(135deg,#3b82f6,#1d4ed8);
+padding:20px;
+border-radius:20px;
+margin-bottom:15px;
+}
+
+.bankcard h3{
+margin-bottom:10px;
+}
+
+.product{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px;
+margin-bottom:10px;
+background:rgba(255,255,255,.05);
+border-radius:12px;
+}
+
+.btn{
+background:linear-gradient(45deg,#f59e0b,#ef4444);
+border:none;
+padding:10px 16px;
+border-radius:10px;
+color:white;
+font-weight:bold;
+cursor:pointer;
+transition:.3s;
+}
+
+.btn:hover{
+transform:scale(1.05);
+}
+
+#cart li{
+margin-bottom:8px;
+}
+
+.total{
+font-size:28px;
+color:#4ade80;
+font-weight:bold;
+margin:15px 0;
+}
+
+input,select{
+width:100%;
+padding:12px;
+margin-top:10px;
+border:none;
+border-radius:10px;
+}
+
+.ticket{
+display:none;
+margin-top:20px;
+padding:15px;
+border-radius:15px;
+background:#111827;
+}
+
+.progress{
+margin-top:20px;
+}
+
+.step{
+padding:12px;
+margin-bottom:10px;
+background:rgba(255,255,255,.05);
+border-radius:10px;
+opacity:.3;
+transition:.5s;
+}
+
+.active{
+opacity:1;
+border-left:5px solid #22c55e;
+animation:pulse 1s infinite;
+}
+
+@keyframes pulse{
+50%{
+transform:scale(1.02);
+}
+}
+
+.status{
+display:none;
+margin-top:20px;
+}
+
+.success{
+color:#4ade80;
+font-size:22px;
+font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+<h1>🚚 Delivery Pro Premium</h1>
+<p>Simulación de transacción Delivery</p>
+</div>
+
+<div class="container">
+
+<div class="card">
+
+<h2>🍔 Menú</h2>
+
+<div class="product">
+<span>Hamburguesa Premium</span>
+<button class="btn" onclick="addItem('Hamburguesa Premium',180)">
+Agregar $180
+</button>
+</div>
+
+<div class="product">
+<span>Pizza Suprema</span>
+<button class="btn" onclick="addItem('Pizza Suprema',260)">
+Agregar $260
+</button>
+</div>
+
+<div class="product">
+<span>Refresco Grande</span>
+<button class="btn" onclick="addItem('Refresco Grande',45)">
+Agregar $45
+</button>
+</div>
+
+<div class="product">
+<span>Papas Especiales</span>
+<button class="btn" onclick="addItem('Papas Especiales',80)">
+Agregar $80
+</button>
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="wallet">
+<h2>👛 Delivery Wallet</h2>
+<p>$<span id="walletBalance">500</span></p>
+</div>
+
+<div class="bankcard">
+<h3>💳 Banco Delivery</h3>
+<p>**** **** **** 4587</p>
+<p>Tarjeta Activa</p>
+</div>
+
+<h2>🛒 Carrito</h2>
+
+<ul id="cart"></ul>
+
+<div class="total">
+Total: $<span id="total">0</span>
+</div>
+
+<input id="direccion"
+placeholder="Dirección de entrega">
+
+<select id="paymentMethod">
+<option value="wallet">
+Wallet ($500)
+</option>
+<option value="card">
+Tarjeta ****4587
+</option>
+</select>
+
+<button class="btn"
+style="width:100%;margin-top:15px;"
+onclick="pay()">
+
+Confirmar Pedido
+</button>
+
+<div class="status" id="status">
+
+<div class="success">
+✅ Pago Aprobado
+</div>
+
+<div class="ticket" id="ticket"></div>
+
+<div class="progress">
+
+<div id="step1" class="step">
+📦 Pedido recibido
+</div>
+
+<div id="step2" class="step">
+👨‍🍳 Preparando pedido
+</div>
+
+<div id="step3" class="step">
+🛵 Repartidor en camino
+</div>
+
+<div id="step4" class="step">
+🏠 Pedido entregado
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+let total=0;
+let wallet=500;
+
+function addItem(name,price){
+
+let li=document.createElement("li");
+
+li.innerHTML=
+`${name} - $${price}`;
+
+document.getElementById("cart")
+.appendChild(li);
+
+total+=price;
+
+document.getElementById("total")
+.innerText=total;
+}
+
+function activate(id){
+
+document.querySelectorAll(".step")
+.forEach(x=>x.classList.remove("active"));
+
+document.getElementById(id)
+.classList.add("active");
+}
+
+function pay(){
+
+if(total<=0){
+alert("Agrega productos");
+return;
+}
+
+let method=
+document.getElementById("paymentMethod").value;
+
+if(method==="wallet"){
+
+if(wallet<total){
+
+alert("Saldo insuficiente en Wallet");
+return;
+
+}
+
+wallet-=total;
+
+document.getElementById("walletBalance")
+.innerText=wallet;
+}
+
+let tx=
+"TX-"+Math.floor(Math.random()*999999);
+
+let now=
+new Date().toLocaleString();
+
+document.getElementById("status")
+.style.display="block";
+
+document.getElementById("ticket")
+.style.display="block";
+
+document.getElementById("ticket")
+.innerHTML=`
+
+<h3>🧾 Ticket Digital</h3>
+
+<p><b>Transacción:</b> ${tx}</p>
+
+<p><b>Fecha:</b> ${now}</p>
+
+<p><b>Total:</b> $${total}</p>
+
+<p><b>Método:</b>
+${method==="wallet" ? "Wallet" : "Tarjeta"}
+</p>
+
+<p><b>Dirección:</b>
+${document.getElementById("direccion").value}
+</p>
+
+`;
+
+activate("step1");
+
+setTimeout(()=>{
+activate("step2");
+},2500);
+
+setTimeout(()=>{
+activate("step3");
+},5000);
+
+setTimeout(()=>{
+activate("step4");
+},8000);
+
+}
+
+</script>
+
+</body>
+</html>
