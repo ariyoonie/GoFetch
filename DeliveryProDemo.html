@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Delivery Pro Demo</title>
+<style>
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+background:linear-gradient(135deg,#0f172a,#1e293b);
+color:white;
+}
+.header{
+padding:25px;
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(10px);
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+.logo{
+font-size:28px;
+font-weight:bold;
+color:#f59e0b;
+}
+.container{
+max-width:1200px;
+margin:auto;
+padding:20px;
+display:grid;
+grid-template-columns:2fr 1fr;
+gap:20px;
+}
+.card{
+background:rgba(255,255,255,.08);
+border-radius:20px;
+padding:20px;
+backdrop-filter:blur(12px);
+box-shadow:0 8px 20px rgba(0,0,0,.3);
+transition:.3s;
+}
+.card:hover{
+transform:translateY(-5px);
+}
+.product{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin:15px 0;
+padding:15px;
+border-radius:15px;
+background:rgba(255,255,255,.05);
+}
+.btn{
+background:linear-gradient(45deg,#f59e0b,#fb7185);
+border:none;
+padding:12px 18px;
+color:white;
+font-weight:bold;
+border-radius:12px;
+cursor:pointer;
+}
+.btn:hover{transform:scale(1.05);}
+input{
+width:100%;
+padding:12px;
+border-radius:10px;
+border:none;
+margin-top:10px;
+}
+.total{
+font-size:24px;
+font-weight:bold;
+color:#4ade80;
+}
+.timeline div{
+margin:10px 0;
+padding:12px;
+border-radius:10px;
+background:rgba(255,255,255,.05);
+opacity:.4;
+}
+.active{
+opacity:1 !important;
+border-left:5px solid #4ade80;
+animation:pulse 1s infinite;
+}
+@keyframes pulse{
+50%{transform:scale(1.02);}
+}
+.badge{
+background:#22c55e;
+padding:6px 12px;
+border-radius:999px;
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+<div class="logo">🚚 Delivery Pro</div>
+<div class="badge">Transacción Segura</div>
+</div>
+
+<div class="container">
+
+<div class="card">
+<h2>Restaurante Destacado</h2>
+
+<div class="product">
+<span>🍔 Hamburguesa Premium</span>
+<button class="btn" onclick="add('Hamburguesa Premium',180)">+$180</button>
+</div>
+
+<div class="product">
+<span>🍕 Pizza Suprema</span>
+<button class="btn" onclick="add('Pizza Suprema',260)">+$260</button>
+</div>
+
+<div class="product">
+<span>🥤 Refresco Grande</span>
+<button class="btn" onclick="add('Refresco Grande',45)">+$45</button>
+</div>
+
+<div class="product">
+<span>🍟 Papas Especiales</span>
+<button class="btn" onclick="add('Papas Especiales',80)">+$80</button>
+</div>
+</div>
+
+<div class="card">
+<h2>🛒 Resumen</h2>
+<ul id="cart"></ul>
+
+<p class="total">Total: $<span id="total">0</span> MXN</p>
+
+<input id="direccion" placeholder="Dirección de entrega">
+
+<button class="btn" style="width:100%;margin-top:15px;" onclick="pedido()">
+Realizar Pedido
+</button>
+
+<h3>Estado del Pedido</h3>
+
+<div class="timeline">
+<div id="s1">✅ Pedido recibido</div>
+<div id="s2">👨‍🍳 Preparando pedido</div>
+<div id="s3">🛵 Repartidor en camino</div>
+<div id="s4">📦 Pedido entregado</div>
+</div>
+
+</div>
+
+</div>
+
+<script>
+let total=0;
+
+function add(nombre,precio){
+let li=document.createElement('li');
+li.textContent=nombre+' - $'+precio;
+document.getElementById('cart').appendChild(li);
+total+=precio;
+document.getElementById('total').textContent=total;
+}
+
+function activar(id){
+document.querySelectorAll('.timeline div').forEach(x=>x.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+
+function pedido(){
+if(total===0){
+alert('Agrega productos al carrito');
+return;
+}
+
+activar('s1');
+
+setTimeout(()=>activar('s2'),2500);
+setTimeout(()=>activar('s3'),5000);
+setTimeout(()=>activar('s4'),8000);
+}
+</script>
+
+</body>
+</html>
